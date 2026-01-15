@@ -27,14 +27,14 @@ class Lidar:
             
         except mj.FatalError:
             return np.array([])
-
+"""
     @staticmethod
     def calculate_lidar_world_points(
         model: mj.MjModel, data: mj.MjData, ranges: np.ndarray, sensor_name: str
     ) -> List[np.ndarray]:
-        """
-        거리 측정값(ranges)을 월드 좌표계의 3D 포인트로 변환합니다.
-        """
+        
+        #거리 측정값(ranges)을 월드 좌표계의 3D 포인트로 변환합니다.
+        
         points = []
         first_sensor_name = f"{sensor_name}000"
         try:
@@ -64,3 +64,4 @@ class Lidar:
             return points
         except mj.FatalError:
             return []
+            """

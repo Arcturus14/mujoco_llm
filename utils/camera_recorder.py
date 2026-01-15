@@ -27,6 +27,7 @@ class CameraRecorder:
         if self.is_opened:
             self.writer.write(frame)
             
+    # 프레임을 영상 파일로 기록
     def capture_and_write(self):
         """캡처 → 바로 저장까지 한 번에"""
         frame = self.capture_frame()

@@ -1,4 +1,5 @@
 # utils/object_detector.py
+
 from __future__ import annotations
 
 import threading
@@ -21,7 +22,9 @@ class DetectedBox:
     bbox: list  # [x1, y1, x2, y2]
     center: list  # [cx, cy]
 
-
+#  YOLO 모델을 로드하고 입력 이미지에 대해
+# 1. 구조화된 객체 탐지 결과 
+# 2. 시각화된 결과 이미지를 제공하는 객체 표준 인식 인터페이스
 class ObjectDetector:
     """
     YOLO detector adapter.
@@ -30,6 +33,7 @@ class ObjectDetector:
     - Provides structured dict output for downstream logic
     - Thread-safe inference with internal lock
     """
+    # MuJoCo / OpenCV / YOLO 사이 연결하는 어댑터 역할
 
     def __init__(self, weight_path: str, conf: float = 0.5):
         if not _YOLO_AVAILABLE:
@@ -43,7 +47,9 @@ class ObjectDetector:
     def available(self) -> bool:
         return _YOLO_AVAILABLE and self.model is not None
 
-    def detect_dict(self, frame_bgr: np.ndarray) -> Dict[str, List[dict]]:
+    # 입력 이미지에서 객체를 탐지하고 / 로봇 제어 및 의사 결정에 사용하기 쉬운 구조화된 관측 정보 반환
+    # -> 탐지결과를 클래스(Label) 기준으로 그룹화 / bbox 및 중심 좌표 계
+    def detect_dict(self, frame_bgr: np.ndarray) -> Dict[str, List[dict]]:  # frame_bgr : OpenCV BGR 이미지 / MuJoCo 카메라 캡처
         """
         Parameters
         - frame_bgr: np.ndarray (H, W, 3), BGR image
@@ -70,6 +76,7 @@ class ObjectDetector:
             })
         return out
 
+    # 입력 이미지에서 객체를 탐지하고 / bbox가 그려진 시각화된 이미지를 반환
     def detect_image(self, frame_bgr: np.ndarray) -> Optional[np.ndarray]:
         """
         Returns

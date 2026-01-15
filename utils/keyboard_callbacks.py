@@ -7,6 +7,7 @@ class KeyboardCallbacks:
         # 라이다 켜진 상태로 시작
         self.lidar_on = True
 
+    #  키 입력을 받아서 카메라 또는 씬 상태를 변경
     def keyboardGLFW(self, window, key, scancode, act, mods, model, data, opt):
         if act == glfw.PRESS or act == glfw.REPEAT:
             if key == glfw.KEY_W:

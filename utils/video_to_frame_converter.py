@@ -1,3 +1,4 @@
+# 비디오 파일을 이미지 프레임으로 분해
 import os
 import cv2
 from tqdm import tqdm

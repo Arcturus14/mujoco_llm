@@ -159,6 +159,7 @@ class SceneCreator:
         return pretty_xml
 
     @staticmethod
+    # 여러 XML 조각들을 조합하여 실행 가능한 MJCF 씬 생성
     def build_mjcf_scene(
         base_env_path: str,
         robot_path: str,

@@ -9,12 +9,14 @@ class MouseCallbacks:
         self.lastx = 0
         self.lasty = 0
 
+    # 마우스 버튼 상태 업데이트
     def mouse_button(self, window, button, act, mods):
         self.button_left = (glfw.get_mouse_button(window, glfw.MOUSE_BUTTON_LEFT) == glfw.PRESS)
         self.button_middle = (glfw.get_mouse_button(window, glfw.MOUSE_BUTTON_MIDDLE) == glfw.PRESS)
         self.button_right = (glfw.get_mouse_button(window, glfw.MOUSE_BUTTON_RIGHT) == glfw.PRESS)
         glfw.get_cursor_pos(window)
 
+    # 커서 이동에 따라 카메라를 회전하거나 이동
     def mouse_move(self, window, xpos, ypos, model, scene, cam):
         dx = xpos - self.lastx
         dy = ypos - self.lasty
@@ -39,6 +41,7 @@ class MouseCallbacks:
 
         mj.mjv_moveCamera(model, action, dx / height, dy / height, scene, cam)
 
+    # 카메라 뷰를 줌인/줌아웃
     def scroll(self, window, xoffset, yoffset, model, scene, cam):
         action = mj.mjtMouse.mjMOUSE_ZOOM
         mj.mjv_moveCamera(model, action, 0.0, -0.05 * yoffset, scene, cam)
